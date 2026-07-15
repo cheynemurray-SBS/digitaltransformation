@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUAD 683 &middot; Week 3 &middot; Digital Transformation, Business Models &amp; Strategic IS Planning</title>
+<style>
+  :root{
+    --maroon:#570c0f;
+    --maroon-dark:#3d0809;
+    --maroon-deep:#2e0608;
+    --gold:#c8a84b;
+    --gold-light:#e3cf94;
+    --cream:#f5edd5;
+    --cream-light:#faf6ec;
+    --paper:#fffdf8;
+    --ink:#1a1a1a;
+    --slate:#64748b;
+    --rule:#d8cfc0;
+
+    --tip-color:#a9821f; --tip-bg:#f5edd5; --tip-border:#c8a84b;
+    --note-color:#2c4d9e; --note-bg:#eef4fb; --note-border:#4472c4;
+    --pause-color:#2e7d32; --pause-bg:#f0f8f0; --pause-border:#2e7d32;
+    --correct-color:#1e6b2e; --correct-bg:#eaf6ec; --correct-border:#2e7d32;
+    --incorrect-color:#a32626; --incorrect-bg:#fcecec; --incorrect-border:#c0392b;
+
+    --display: "Cambria","Georgia",serif;
+    --body: "Calibri","Segoe UI",Arial,sans-serif;
+
+    --max-w: 920px;
+    --sidebar-w: 260px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--maroon);
+    color:#fff;
+    border-bottom:3px solid var(--gold);
+  }
+  .topbar-inner{
+    max-width:1280px; margin:0 auto;
+    display:flex; align-items:center; gap:14px;
+    padding:10px 24px;
+  }
+  .topbar .crest{
+    width:34px; height:34px; border-radius:50%;
+    background:#fff; display:flex; align-items:center; justify-content:center;
+    font-family:var(--display); font-weight:700; color:var(--maroon); font-size:15px;
+    flex:0 0 auto;
+  }
+  .topbar .course-id{
+    font-weight:700; letter-spacing:.04em; font-size:13px; color:var(--gold-light);
+    text-transform:uppercase;
+  }
+  .topbar .course-title{
+    font-family:var(--display); font-size:16px; color:#fff; margin-left:2px;
+  }
+  .topbar .sep{ color:var(--gold); opacity:.7; padding:0 2px;}
+  .progress-track{
+    height:5px; background:rgba(255,255,255,.18);
+  }
+  .progress-fill{
+    height:100%; width:0%; background:linear-gradient(90deg,var(--gold),#e6d4a0);
+    transition:width .25s ease;
+  }
+
+  /* ---------- Layout ---------- */
+  .layout{
+    max-width:1280px; margin:0 auto;
+    display:flex; align-items:flex-start; gap:0;
+  }
+
+  .sidebar{
+    width:var(--sidebar-w); flex:0 0 auto;
+    position:sticky; top:53px;
+    height:calc(100vh - 53px);
+    overflow-y:auto;
+    padding:28px 18px 40px;
+    border-right:1px solid var(--rule);
+    background:var(--cream-light);
+  }
+  .sidebar h4{
+    font-family:var(--body); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--slate); font-weight:700; margin:0 0 14px 6px;
+  }
+  .nav-list{list-style:none; margin:0; padding:0;}
+  .nav-list li{margin-bottom:4px;}
+  .nav-link{
+    display:flex; align-items:center; gap:10px;
+    padding:9px 10px; border-radius:8px;
+    text-decoration:none; color:var(--ink); font-size:14px;
+    border:1px solid transparent;
+  }
+  .nav-link:hover{ background:var(--cream); }
+  .nav-link.active{
+    background:var(--maroon); color:#fff; border-color:var(--maroon-dark);
+    font-weight:600;
+  }
+  .nav-num{
+    width:22px;height:22px;border-radius:50%;
+    background:var(--cream); color:var(--maroon);
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px; font-weight:700; flex:0 0 auto;
+    border:1px solid var(--gold);
+  }
+  .nav-link.active .nav-num{ background:var(--gold); color:var(--maroon-dark); border-color:var(--gold);}
+  .sidebar-progress{
+    margin-top:22px; padding-top:16px; border-top:1px solid var(--rule);
+    font-size:12px; color:var(--slate);
+  }
+  .sidebar-progress .bar{
+    height:7px;border-radius:5px;background:var(--cream);
+    overflow:hidden; margin-top:6px; border:1px solid var(--rule);
+  }
+  .sidebar-progress .bar-fill{
+    height:100%; width:0%; background:var(--maroon); transition:width .25s ease;
+  }
+
+  main{
+    flex:1 1 auto; min-width:0;
+    padding:0 0 80px;
+  }
+
+  /* ---------- Paged sections (one visible at a time) ---------- */
+  [data-page]{ display:none; }
+  [data-page].page-visible{ display:block; }
+  .section[data-page]{ border-top:none; }
+
+  /* ---------- Hero / welcome ---------- */
+  .hero{
+    background:
+      radial-gradient(1100px 320px at 15% -10%, rgba(200,168,75,.18), transparent 60%),
+      linear-gradient(180deg,var(--maroon-dark),var(--maroon) 70%);
+    color:#fff; padding:56px 48px 44px;
+  }
+  .hero .eyebrow{
+    font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-light);
+    font-weight:700; margin-bottom:10px;
+  }
+  .hero h1{
+    font-family:var(--display); font-size:38px; margin:0 0 10px; line-height:1.15;
+  }
+  .hero p.lede{
+    max-width:64ch; color:#f1e8d8; font-size:16px; margin:0 0 22px;
+  }
+  .stat-strip{
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;
+  }
+  .stat-pill{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.22);
+    border-radius:999px; padding:7px 16px; font-size:13px; color:#f6efe0;
+  }
+
+  .content-pad{ padding:40px 48px; }
+
+  .card{
+    background:#fff; border:1px solid var(--rule); border-radius:14px;
+    padding:24px 26px; margin:18px 0;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  .card h3{ margin-top:0; }
+
+  .learn-list{ list-style:none; margin:14px 0; padding:0; }
+  .learn-list li{
+    display:flex; gap:10px; align-items:flex-start;
+    padding:8px 0; font-size:15px;
+  }
+  .learn-list li .diamond{ color:var(--maroon); flex:0 0 auto; margin-top:3px; font-size:11px;}
+
+  .stat-cards{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:22px 0 6px;
+  }
+  .stat-card{
+    background:var(--cream-light); border:1px solid var(--rule); border-radius:12px;
+    padding:18px 14px; text-align:center;
+  }
+  .stat-card .num{ font-family:var(--display); font-size:30px; color:var(--maroon); font-weight:700;}
+  .stat-card .lbl{ font-size:12.5px; color:var(--slate); margin-top:4px;}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--maroon); color:#fff; border:none; border-radius:9px;
+    padding:13px 26px; font-size:15px; font-weight:600; cursor:pointer;
+    text-decoration:none; font-family:var(--body);
+  }
+  .btn:hover{ background:var(--maroon-dark); }
+  .btn.ghost{
+    background:transparent; color:var(--maroon); border:1.5px solid var(--maroon);
+  }
+  .btn.ghost:hover{ background:var(--cream); }
+  .btn[disabled]{opacity:.45; cursor:not-allowed;}
+  button.btn, button.nav-link{
+    appearance:none; -webkit-appearance:none;
+    font-family:inherit; cursor:pointer;
+  }
+
+  .btn-row{ display:flex; gap:12px; margin-top:26px; flex-wrap:wrap;}
+
+  /* ---------- Section header ---------- */
+  .section{
+    border-top:1px solid var(--rule);
+    padding:46px 48px 10px;
+    scroll-margin-top:64px;
+  }
+  .section-kicker{
+    font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--gold);
+    font-weight:700; background:var(--maroon); display:inline-block;
+    padding:5px 12px; border-radius:999px; margin-bottom:14px;
+  }
+  .section h2{
+    font-family:var(--display); font-size:30px; color:var(--maroon); margin:0 0 8px;
+  }
+  .section .dek{ color:var(--slate); font-size:15.5px; margin:0 0 26px;}
+
+  /* ---------- Tabs ---------- */
+  .tabs{
+    display:flex; flex-wrap:wrap; gap:6px;
+    border-bottom:2px solid var(--rule); margin-bottom:24px;
+  }
+  .tab-btn{
+    background:none; border:none; cursor:pointer;
+    padding:10px 16px; font-family:var(--body); font-size:14.5px; font-weight:600;
+    color:var(--slate); border-bottom:3px solid transparent; margin-bottom:-2px;
+    border-radius:6px 6px 0 0;
+  }
+  .tab-btn:hover{ color:var(--maroon); background:var(--cream-light);}
+  .tab-btn.active{ color:var(--maroon); border-bottom-color:var(--maroon); }
+  .tab-panel{ display:none; }
+  .tab-panel.active{ display:block; animation:fadein .25s ease; }
+  @keyframes fadein{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);} }
+
+  h3.sub{ font-family:var(--display); color:var(--maroon-dark); font-size:20px; margin:26px 0 10px;}
+  p{ margin:0 0 14px; font-size:15.5px;}
+
+  .formula{
+    display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+    gap:10px; background:var(--cream-light); border:1px dashed var(--gold);
+    border-radius:12px; padding:20px; margin:18px 0; font-family:var(--display);
+  }
+  .formula .term{
+    background:#fff; border:1px solid var(--rule); border-radius:8px;
+    padding:8px 14px; font-size:16px; color:var(--maroon-dark); font-weight:700;
+  }
+  .formula .op{ font-size:18px; color:var(--slate);}
+
+  /* ---------- Callouts ---------- */
+  .callout{
+    border-radius:10px; padding:16px 18px; margin:18px 0;
+    border:1px solid; font-size:14.5px;
+  }
+  .callout b.tag{ display:block; font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; margin-bottom:5px;}
+  .callout.tip{ background:var(--tip-bg); border-color:var(--tip-border); color:var(--ink);}
+  .callout.tip b.tag{ color:var(--tip-color);}
+  .callout.note{ background:var(--note-bg); border-color:var(--note-border); color:var(--ink);}
+  .callout.note b.tag{ color:var(--note-color);}
+  .callout.warn{ background:#fdf3e3; border-color:#c98a1f; color:var(--ink);}
+  .callout.warn b.tag{ color:#a3680f;}
+  .callout.key{ background:var(--cream-light); border-color:var(--gold); color:var(--ink);}
+  .callout.key b.tag{ color:var(--maroon);}
+
+  /* ---------- Card grids ---------- */
+  .grid{ display:grid; gap:14px; margin:20px 0; }
+  .grid.cols-2{ grid-template-columns:1fr 1fr; }
+  .grid.cols-3{ grid-template-columns:repeat(3,1fr); }
+  .grid.cols-4{ grid-template-columns:repeat(4,1fr); }
+
+  .icon-card{
+    background:#fff; border:1px solid var(--rule); border-radius:12px; padding:18px;
+  }
+  .icon-card .ic{ font-size:24px; margin-bottom:8px; }
+  .icon-card h4{ margin:0 0 2px; font-family:var(--display); color:var(--maroon-dark); font-size:16px;}
+  .icon-card .tagline{ font-size:12px; color:var(--gold); font-weight:700; text-transform:uppercase; letter-spacing:.03em; margin-bottom:8px;}
+  .icon-card p{ font-size:13.8px; margin:0; color:#333;}
+
+  /* ---------- Tables ---------- */
+  table.data{ width:100%; border-collapse:collapse; margin:18px 0; font-size:14px; }
+  table.data th, table.data td{
+    border:1px solid var(--rule); padding:10px 12px; text-align:left; vertical-align:top;
+  }
+  table.data th{ background:var(--maroon); color:#fff; font-family:var(--body); font-weight:700;}
+  table.data tr:nth-child(even) td{ background:var(--cream-light); }
+
+  /* ---------- Knowledge check ---------- */
+  .kc{
+    background:var(--cream-light); border:1px solid var(--gold);
+    border-radius:14px; padding:24px 26px; margin:26px 0;
+  }
+  .kc .kc-label{
+    display:inline-block; background:var(--maroon); color:#fff; font-size:11.5px;
+    font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    padding:4px 12px; border-radius:999px; margin-bottom:12px;
+  }
+  .kc .q{ font-weight:700; font-size:16px; margin-bottom:14px; }
+  .kc-options{ display:flex; flex-direction:column; gap:8px; }
+  .kc-opt{
+    text-align:left; background:#fff; border:1.5px solid var(--rule); border-radius:9px;
+    padding:11px 14px; font-size:14.5px; cursor:pointer; font-family:var(--body);
+  }
+  .kc-opt:hover{ border-color:var(--maroon); }
+  .kc-opt.selected-correct{ border-color:var(--correct-border); background:var(--correct-bg); }
+  .kc-opt.selected-incorrect{ border-color:var(--incorrect-border); background:var(--incorrect-bg); }
+  .kc-opt[disabled]{ cursor:default; }
+  .kc-feedback{ margin-top:14px; padding:14px 16px; border-radius:9px; font-size:14.5px; display:none; }
+  .kc-feedback.show{ display:block; animation:fadein .25s ease; }
+  .kc-feedback.correct{ background:var(--correct-bg); border:1px solid var(--correct-border); color:var(--correct-color); }
+  .kc-feedback.incorrect{ background:var(--incorrect-bg); border:1px solid var(--incorrect-border); color:var(--incorrect-color); }
+  .kc-retry{
+    margin-top:10px; background:none; border:none; color:var(--maroon); font-weight:700;
+    text-decoration:underline; cursor:pointer; font-size:13.5px; padding:0; display:none;
+  }
+  .kc-retry.show{ display:inline-block; }
+
+  /* ---------- Tools ---------- */
+  .tool{
+    background:#fff; border:2px solid var(--maroon); border-radius:14px;
+    padding:24px 26px; margin:22px 0;
+  }
+  .tool h4{
+    font-family:var(--display); color:var(--maroon); font-size:18px; margin:0 0 4px;
+  }
+  .tool .tool-sub{ color:var(--slate); font-size:13.5px; margin-bottom:18px; }
+  .slider-row{ margin-bottom:18px; }
+  .slider-row label{
+    display:flex; justify-content:space-between; font-size:14px; font-weight:600; margin-bottom:6px;
+  }
+  .slider-row label span.val{ color:var(--maroon); font-family:var(--display); }
+  input[type=range]{
+    width:100%; accent-color:var(--maroon); height:6px;
+  }
+  .tool-output{
+    display:flex; gap:14px; flex-wrap:wrap; margin-top:18px;
+  }
+  .tool-output .out-card{
+    flex:1; min-width:140px; background:var(--cream-light); border:1px solid var(--rule);
+    border-radius:10px; padding:14px 16px; text-align:center;
+  }
+  .tool-output .out-card .out-num{ font-family:var(--display); font-size:22px; color:var(--maroon); font-weight:700;}
+  .tool-output .out-card .out-lbl{ font-size:11.5px; color:var(--slate); margin-top:3px;}
+  .tool-note{ font-size:12px; color:var(--slate); margin-top:14px; }
+
+  .pill-group{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .pill-btn{
+    border:1.5px solid var(--rule); background:#fff; border-radius:999px;
+    padding:8px 16px; font-size:13.5px; cursor:pointer; font-family:var(--body); font-weight:600;
+  }
+  .pill-btn.active{ background:var(--maroon); border-color:var(--maroon); color:#fff; }
+  .explorer-panel{
+    background:var(--cream-light); border:1px solid var(--rule); border-radius:10px; padding:18px 20px;
+  }
+  .explorer-panel .ep-row{ margin-bottom:10px; font-size:14.5px;}
+  .explorer-panel .ep-row b{ color:var(--maroon-dark); }
+
+  .matrix-builder-row{ display:flex; gap:28px; flex-wrap:wrap; margin-bottom:18px;}
+  .matrix-builder-col{ flex:1; min-width:220px; }
+  .matrix-builder-col h5{ font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--slate); margin:0 0 10px;}
+  .mb-output{
+    background:var(--cream-light); border:1px solid var(--gold); border-radius:10px;
+    padding:18px 20px; font-size:15px; min-height:60px; display:flex; align-items:center;
+  }
+
+  /* ---------- Synthesis principles ---------- */
+  .principle{
+    display:flex; gap:18px; padding:18px 0; border-bottom:1px solid var(--rule);
+  }
+  .principle:last-child{ border-bottom:none; }
+  .principle .pnum{
+    font-family:var(--display); font-size:34px; color:var(--gold); font-weight:700;
+    flex:0 0 56px;
+  }
+  .principle h4{ margin:0 0 4px; font-family:var(--display); color:var(--maroon-dark); font-size:17px;}
+  .principle p{ margin:0; font-size:14.5px; }
+
+  .assess-row{
+    display:flex; justify-content:space-between; align-items:center; gap:14px;
+    padding:10px 0; border-bottom:1px solid var(--rule); font-size:14px;
+  }
+  .assess-row:last-of-type{ border-bottom:none; }
+  .assess-row .a-label{ flex:0 0 230px; font-weight:600; }
+  .assess-row input[type=range]{ flex:1; }
+  .assess-row .a-val{ width:24px; text-align:right; font-family:var(--display); color:var(--maroon); font-weight:700;}
+  .assess-result{
+    margin-top:18px; padding:16px 18px; border-radius:10px; background:var(--cream-light);
+    border:1px solid var(--gold); font-size:14.5px; text-align:center; font-weight:600; color:var(--maroon-dark);
+  }
+
+  .assignment-box{
+    background:var(--maroon-dark); color:#fff; border-radius:14px; padding:26px 28px; margin:22px 0;
+  }
+  .assignment-box h4{ font-family:var(--display); color:var(--gold-light); margin:0 0 12px; font-size:18px;}
+  .assignment-box .prompt{
+    background:rgba(255,255,255,.08); border-radius:10px; padding:16px 18px; margin-bottom:16px; font-style:italic;
+  }
+  .assignment-box ul{ margin:0; padding-left:20px; font-size:14px; }
+  .assignment-box li{ margin-bottom:6px; }
+
+  .time-row{
+    display:flex; align-items:center; gap:14px; padding:10px 0; border-bottom:1px solid var(--rule); font-size:14.5px;
+  }
+  .time-row:last-child{ border-bottom:none; }
+  .time-row .t-min{
+    flex:0 0 64px; font-family:var(--display); font-weight:700; color:var(--maroon); font-size:16px; text-align:center;
+    background:var(--cream-light); border:1px solid var(--gold); border-radius:8px; padding:6px 0;
+  }
+
+  .footer-nav{
+    display:flex; justify-content:space-between; align-items:center; margin-top:36px;
+    padding-top:24px; border-top:1px solid var(--rule);
+  }
+
+  .module-end{
+    text-align:center; padding:50px 48px 70px;
+  }
+  .module-end h2{ font-family:var(--display); color:var(--maroon); font-size:28px;}
+
+  @media (max-width: 680px){
+    .sidebar{ display:none; }
+    .content-pad, .section{ padding-left:24px; padding-right:24px; }
+    .hero{ padding:40px 24px 32px; }
+    .stat-cards{ grid-template-columns:repeat(2,1fr); }
+    .grid.cols-2, .grid.cols-3, .grid.cols-4{ grid-template-columns:1fr; }
+    .matrix-builder-row{ flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="crest">UR</div>
+    <div class="course-id">BUAD 683</div>
+    <span class="sep">&middot;</span>
+    <div class="course-title">Digital Transformation, Business Models &amp; Strategic IS Planning</div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="topProgress"></div></div>
+</div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Module navigation">
+    <h4>Week 3 &middot; Session Modules</h4>
+    <ul class="nav-list" id="navList">
+      <li><button class="nav-link" data-target="welcome" type="button"><span class="nav-num">1</span> Welcome &amp; Learning Outcomes</button></li>
+      <li><button class="nav-link" data-target="s1" type="button"><span class="nav-num">2</span> Digital Transformation &amp; Innovation</button></li>
+      <li><button class="nav-link" data-target="s2" type="button"><span class="nav-num">3</span> The Business Model Canvas</button></li>
+      <li><button class="nav-link" data-target="s4" type="button"><span class="nav-num">4</span> Revenue Models</button></li>
+      <li><button class="nav-link" data-target="s5" type="button"><span class="nav-num">5</span> Venture Structures</button></li>
+      <li><button class="nav-link" data-target="s6" type="button"><span class="nav-num">6</span> Strategic IS Planning</button></li>
+      <li><button class="nav-link" data-target="s7" type="button"><span class="nav-num">7</span> Synthesis &amp; Takeaways</button></li>
+    </ul>
+    <div class="sidebar-progress">
+      Module Progress <span id="sideProgressPct">0%</span>
+      <div class="bar"><div class="bar-fill" id="sideProgressFill"></div></div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ===================== WELCOME ===================== -->
+    <section class="hero" id="welcome" data-page="welcome">
+      <div class="eyebrow">Week 3 &middot; Session Modules</div>
+      <h1>Digital Transformation, Business Models &amp; Strategic IS Planning</h1>
+      <p class="lede">This asynchronous module covers how digital technology reshapes the value proposition itself, how the Business Model Canvas disciplines a new idea, how digital ventures organize and monetize, and how organizations move from ad-hoc IS spending to a genuine strategic plan &mdash; the exact discipline missing at CFCU.</p>
+      <div class="stat-strip">
+        <div class="stat-pill">&#128218; 6 Sections</div>
+        <div class="stat-pill">&#9201; ~55 min</div>
+        <div class="stat-pill">&#127919; 5 Knowledge Checks</div>
+        <div class="stat-pill">&#128736; 4 Interactive Tools</div>
+      </div>
+    </section>
+
+    <div class="content-pad" data-page="welcome">
+      <h3 class="sub" style="margin-top:0;">What You'll Learn</h3>
+      <p>By the end of this module, you will be able to:</p>
+      <ul class="learn-list">
+        <li><span class="diamond">&#9670;</span> Distinguish digital transformation from a simple technology upgrade, and explain what makes digital innovation recurrent rather than a one-time investment</li>
+        <li><span class="diamond">&#9670;</span> Use the nine building blocks of the Business Model Canvas to discipline a new business idea from value proposition through monetization</li>
+        <li><span class="diamond">&#9670;</span> Recognize the pitfalls of ad-hoc IS budgeting, using the CFCU case discussed in your live breakout session as the reference point</li>
+        <li><span class="diamond">&#9670;</span> Compare the dominant revenue models for digital business &mdash; and recognize why most digital firms blend more than one</li>
+        <li><span class="diamond">&#9670;</span> Classify a digital venture as brick &amp; mortar, bricks &amp; clicks, or pure play, and weigh the trade-offs of each</li>
+        <li><span class="diamond">&#9670;</span> Walk through the five components of the strategic IS planning process, from business mission to funded initiatives</li>
+      </ul>
+
+      <div class="callout key">
+        <b class="tag">&#128273; Manager-first lens</b>
+        Every framework in this module answers a version of the same question: is this a technology decision, or a strategy decision wearing a technology costume? Treating the second kind as the first is exactly what got CFCU into trouble.
+      </div>
+
+      <div class="stat-cards">
+        <div class="stat-card"><div class="num">9</div><div class="lbl">Canvas Building Blocks</div></div>
+        <div class="stat-card"><div class="num">6</div><div class="lbl">Digital Revenue Models</div></div>
+        <div class="stat-card"><div class="num">3</div><div class="lbl">Venture Archetypes</div></div>
+        <div class="stat-card"><div class="num">5</div><div class="lbl">IS Planning Components</div></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn ghost" disabled>&larr; Previous</button>
+        <button class="btn" data-target="s1" type="button">Start Module &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ===================== SECTION 1 ===================== -->
+    <section class="section" id="s1" data-page="s1">
+      <div class="section-kicker">Section 1 of 6</div>
+      <h2>Digital Transformation &amp; Innovation</h2>
+      <p class="dek">Rethinking the value proposition &mdash; not just the operations</p>
+
+      <div class="tabs" data-group="s1tabs">
+        <button class="tab-btn active" data-tab="s1-def">What Is Transformation?</button>
+        <button class="tab-btn" data-tab="s1-innov">Digital Innovation, Deep-Dive</button>
+        <button class="tab-btn" data-tab="s1-tool">Higher-Ed Examples Explorer</button>
+        <button class="tab-btn" data-tab="s1-kc">Knowledge Check</button>
+      </div>
+
+      <div class="tab-panel active" data-panel="s1-def">
+        <p>It's tempting to call any new app or automated workflow a &ldquo;digital transformation.&rdquo; This module draws a much sharper line, because the two things cost different amounts of organizational attention &mdash; and only one of them changes your competitive position.</p>
+        <h3 class="sub">The Working Definition</h3>
+        <div class="callout key">
+          <b class="tag">&#128273; Digital transformation</b>
+          The application and exploitation of digital technology to radically rethink an organization's business and operational models &mdash; not simply to speed up what it already does.
+        </div>
+        <div class="grid cols-3">
+          <div class="icon-card">
+            <div class="ic">&#127919;</div>
+            <h4>What Is It?</h4>
+            <p>Radically rethinking business and operational models using digital technology &mdash; a redesign, not a patch.</p>
+          </div>
+          <div class="icon-card">
+            <div class="ic">&#9881;</div>
+            <h4>Beyond Operations</h4>
+            <p>True transformation means rethinking the company's value proposition itself &mdash; what you offer and why it matters &mdash; not merely how efficiently you deliver it.</p>
+          </div>
+          <div class="icon-card">
+            <div class="ic">&#128172;</div>
+            <h4>Digital Relationships</h4>
+            <p>The emphasis shifts toward embracing digital relationships with customers &mdash; direct, data-rich, and ongoing rather than episodic.</p>
+          </div>
+        </div>
+        <div class="callout tip">
+          <b class="tag">&#128188; Manager implication</b>
+          Before you call an initiative a &ldquo;transformation,&rdquo; ask: did we rethink why we do this, or did we just rethink how fast we do it? Moving a paper form online is digitization. Rethinking why the form exists at all is transformation.
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="s1-innov">
+        <p>Digital innovation is the mechanism underneath transformation &mdash; the recurring engine that keeps producing new value once the bigger rethink has happened.</p>
+        <div class="grid cols-2">
+          <div class="icon-card">
+            <div class="ic">&#128161;</div>
+            <h4>What It Is</h4>
+            <div class="tagline">Definition</div>
+            <p>Digital technologies applied by existing organizations to create new and improved products, processes, or services.</p>
+          </div>
+          <div class="icon-card">
+            <div class="ic">&#128260;</div>
+            <h4>Extend or Reinvent</h4>
+            <div class="tagline">The value proposition link</div>
+            <p>The change engages the existing organization and impacts its products, processes, or services &mdash; it doesn't sit off to the side.</p>
+          </div>
+          <div class="icon-card">
+            <div class="ic">&#8734;</div>
+            <h4>Recurrent by Nature</h4>
+            <div class="tagline">Not a one-time investment</div>
+            <p>Digital innovation is characterized by ongoing, recurring changes &mdash; it enables the firm to participate in market dynamics, not exit them after one release.</p>
+          </div>
+          <div class="icon-card">
+            <div class="ic">&#127891;</div>
+            <h4>On Our Campus</h4>
+            <div class="tagline">Higher-ed examples</div>
+            <p>ECM, ERP, and CRM systems on a university campus are all live examples &mdash; explore each in the tool tab.</p>
+          </div>
+        </div>
+        <div class="callout warn">
+          <b class="tag">&#9888; The one-and-done trap</b>
+          If your organization treats a digital initiative as a project with an end date rather than a capability with a roadmap, it isn't functioning as digital innovation &mdash; it's a one-time IT purchase, no matter how modern the tool.
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="s1-tool">
+        <div class="tool">
+          <h4>&#128736; Higher-Ed Examples Explorer</h4>
+          <div class="tool-sub">Select a system category to see how it functions as recurring digital innovation on a university campus.</div>
+          <div class="pill-group" id="innovPills">
+            <button class="pill-btn active" data-innov="ecm">ECM</button>
+            <button class="pill-btn" data-innov="erp">ERP</button>
+            <button class="pill-btn" data-innov="crm">CRM</button>
+          </div>
+          <div class="explorer-panel" id="innovPanel"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="s1-kc">
+        <div class="kc">
+          <span class="kc-label">Knowledge Check 1</span>
+          <p class="q">A university converts its paper course-add form into a PDF that students email to the registrar. A second university redesigns the entire add/drop process around a self-service workflow that changes who approves what and why. Which university achieved digital transformation?</p>
+          <div class="kc-options" data-correct="1">
+            <button class="kc-opt">A. Both, since both moved a paper process online</button>
+            <button class="kc-opt">B. Only the second &mdash; the first digitized a form, the second rethought the underlying value proposition and process</button>
+            <button class="kc-opt">C. Only the first, since PDFs are the more modern technology</button>
+            <button class="kc-opt">D. Neither, since transformation requires new hardware</button>
+          </div>
+          <div class="kc-feedback"></div>
+          <button class="kc-retry">Try again</button>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn ghost" data-target="welcome" type="button">&larr; Previous</button>
+        <button class="btn" data-target="s2" type="button">Next: The Business Model Canvas &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 2 ===================== -->
+    <section class="section" id="s2" data-page="s2">
+      <div class="section-kicker">Section 2 of 6</div>
+      <h2>The Business Model Canvas</h2>
+      <p class="dek">Nine building blocks that discipline an idea from value proposition to monetization</p>
+
+      <div class="tabs" data-group="s2tabs">
+        <button class="tab-btn active" data-tab="s2-blocks">Nine Building Blocks</button>
+        <button class="tab-btn" data-tab="s2-digital">Digital Business &amp; E-Commerce</button>
+        <button class="tab-btn" data-tab="s2-tool">Canvas Builder</button>
+        <button class="tab-btn" data-tab="s2-kc">Knowledge Check</button>
+      </div>
+
+      <div class="tab-panel active" data-panel="s2-blocks">
+        <p>The canvas is an abstraction capturing a firm's concept, market opportunity, and dominant strategy on a single page &mdash; organized around three zones.</p>
+        <h3 class="sub" style="margin-top:0;">Supply Side</h3>
+        <div class="grid cols-3">
+          <div class="icon-card"><div class="ic">&#129309;</div><h4>Key Partnerships</h4><p>Upstream relationships the firm must be able to leverage.</p></div>
+          <div class="icon-card"><div class="ic">&#9881;</div><h4>Key Activities</h4><p>The actions that characterize the business model.</p></div>
+          <div class="icon-card"><div class="ic">&#128176;</div><h4>Key Resources</h4><p>The assets at the epicenter of the business model.</p></div>
+        </div>
+        <h3 class="sub">The Value Proposition</h3>
+        <div class="icon-card"><div class="ic">&#127919;</div><h4>The Bundle</h4><p>The specific set of products and services that create value for customers &mdash; the center of the canvas, and the piece every other block exists to support.</p></div>
+        <h3 class="sub">Customer Side</h3>
+        <div class="grid cols-3">
+          <div class="icon-card"><div class="ic">&#128101;</div><h4>Customer Segments</h4><p>For whom is your firm creating value?</p></div>
+          <div class="icon-card"><div class="ic">&#128225;</div><h4>Channels</h4><p>Physical or digital touchpoints that deliver value to customers.</p></div>
+          <div class="icon-card"><div class="ic">&#128149;</div><h4>Customer Relationships</h4><p>Tangible and emotional connections the firm establishes with customers.</p></div>
+        </div>
+        <h3 class="sub">Financial Viability</h3>
+        <div class="grid cols-2">
+          <div class="icon-card"><div class="ic">&#128184;</div><h4>Cost Structure</h4><p>The outflows of cash to upstream partners and providers of resources.</p></div>
+          <div class="icon-card"><div class="ic">&#128181;</div><h4>Revenue Streams</h4><p>How the firm monetizes its value proposition.</p></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="s2-digital">
+        <p>Two terms sit inside the canvas conversation and are worth separating cleanly, because students often use them interchangeably.</p>
+        <div class="grid cols-2">
+          <div class="icon-card">
+            <div class="ic">&#128421;</div>
+            <h4>Digital Business</h4>
+            <p>Buying, selling, and servicing over the internet using advanced information technology &mdash; a description of <em>how</em> the key activities happen.</p>
+          </div>
+          <div class="icon-card">
+            <div class="ic">&#127760;</div>
+            <h4>E-Commerce &amp; E-Business</h4>
+            <p>Digital business is the overarching term that encompasses both e-commerce (the buying and selling) and e-business (the broader servicing and operating).</p>
+          </div>
+        </div>
+        <div class="callout tip">
+          <b class="tag">&#128188; Manager lens</b>
+          When you say &ldquo;we're going digital,&rdquo; be ready to say which canvas blocks actually change. &ldquo;Digital business&rdquo; is a delivery mechanism running through Key Activities and Channels &mdash; it isn't a business model by itself.
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="s2-tool">
+        <div class="tool">
+          <h4>&#128736; Canvas Builder</h4>
+          <div class="tool-sub">Select a building block to see its definition and the question it forces a founding team to answer.</div>
+          <div class="pill-group" id="canvasPills">
+            <button class="pill-btn active" data-block="partnerships">Key Partnerships</button>
+            <button class="pill-btn" data-block="activities">Key Activities</button>
+            <button class="pill-btn" data-block="resources">Key Resources</button>
+            <button class="pill-btn" data-block="bundle">Value Proposition</button>
+            <button class="pill-btn" data-block="segments">Customer Segments</button>
+            <button class="pill-btn" data-block="channels">Channels</button>
+            <button class="pill-btn" data-block="relationships">Customer Relationships</button>
+            <button class="pill-btn" data-block="cost">Cost Structure</button>
+            <button class="pill-btn" data-block="revenue">Revenue Streams</button>
+          </div>
+          <div class="explorer-panel" id="canvasPanel"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="s2-kc">
+        <div class="kc">
+          <span class="kc-label">Knowledge Check 2</span>
+          <p class="q">A founding team has a clear product idea and knows exactly who they're selling to, but hasn't decided whether they'll charge a subscription, take a transaction fee, or sell advertising. Which canvas block is still unresolved?</p>
+          <div class="kc-options" data-correct="2">
+            <button class="kc-opt">A. Customer Segments</button>
+            <button class="kc-opt">B. Key Resources</button>
+            <button class="kc-opt">C. Revenue Streams &mdash; how the firm will monetize the value proposition is still an open question</button>
+            <button class="kc-opt">D. Key Partnerships</button>
+          </div>
+          <div class="kc-feedback"></div>
+          <button class="kc-retry">Try again</button>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn ghost" data-target="s1" type="button">&larr; Previous</button>
+        <button class="btn" data-target="s4" type="button">Next: Revenue Models &rarr;</button>
+      </div>
+    </section>
+
+    <section class="section" id="s4" data-page="s4">
+      <div class="section-kicker">Section 3 of 6</div>
+      <h2>Dominant Revenue Models for Digital Business</h2>
+      <p class="dek">How digital ventures get paid &mdash; and why most blend more than one model</p>
+
+      <div class="tabs" data-group="s4tabs">
+        <button class="tab-btn active" data-tab="s4-core">Four Core Models</button>
+        <button class="tab-btn" data-tab="s4-freemium">Freemium &amp; In-App Purchasing</button>
+        <button class="tab-btn" data-tab="s4-tool">Revenue Model Matcher</button>
+        <button class="tab-btn" data-tab="s4-kc">Knowledge Check</button>
+      </div>
+
+      <div class="tab-panel active" data-panel="s4-core">
+        <div class="grid cols-2">
+          <div class="icon-card">
+            <div class="ic">&#128722;</div>
+            <h4>Pay for Service</h4>
+            <p>The firm offers a product (books) or a service (insurance) for sale, and is compensated much like a traditional store or service provider.</p>
+          </div>
+          <div class="icon-card">
+            <div class="ic">&#128197;</div>
+            <h4>Subscription</h4>
+            <p>The product is offered for a time-based fee &mdash; customers pay for the right to access the content, not to own it.</p>
+          </div>
+          <div class="icon-card">
+            <div class="ic">&#128227;</div>
+            <h4>Advertisement Support</h4>
+            <p>The firm sells access to its audience to interested advertisers &mdash; the user is the product being packaged, not the buyer.</p>
+          </div>
+          <div class="icon-card">
+            <div class="ic">&#128279;</div>
+            <h4>Affiliate</h4>
+            <p>The firm generates revenue from a third party by referring customer traffic to it &mdash; commissions on conversions it did not itself fulfill.</p>
+          </div>
+        </div>
+        <div class="callout key">
+          <b class="tag">&#128273; Manager insight</b>
+          Revenue model choice is a strategic decision &mdash; it shapes who your real customer is, what you optimize for, and which metrics matter.
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="s4-freemium">
+        <p>Born-digital models are free at the door and monetized inside &mdash; a pattern that has no clean analog in a physical storefront.</p>
+        <div class="grid cols-2">
+          <div class="icon-card"><div class="ic">&#127903;</div><h4>Freemium</h4><p>Give the base product away free; sell premium versions or features to a small share of users.</p></div>
+          <div class="icon-card"><div class="ic">&#128241;</div><h4>In-App Purchasing</h4><p>Free apps or games with premium content or features for sale from inside the app itself.</p></div>
+        </div>
+        <div class="callout tip">
+          <b class="tag">&#128188; Why they work</b>
+          The near-zero marginal cost of digital goods makes &ldquo;free&rdquo; economically viable in a way it never was for a physical product &mdash; giving away the millionth copy costs almost nothing.
+        </div>
+        <div class="callout note">
+          <b class="tag">&#128172; Manager lens</b>
+          Most successful digital firms blend two or more revenue models rather than relying on just one &mdash; a subscription service that also runs ads, or a freemium app that also takes an affiliate cut.
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="s4-tool">
+        <div class="tool">
+          <h4>&#128736; Revenue Model Matcher</h4>
+          <div class="tool-sub">Select a model to see its mechanism and the manager question it raises.</div>
+          <div class="pill-group" id="revenuePills">
+            <button class="pill-btn active" data-rev="payservice">Pay for Service</button>
+            <button class="pill-btn" data-rev="subscription">Subscription</button>
+            <button class="pill-btn" data-rev="advertising">Advertisement</button>
+            <button class="pill-btn" data-rev="affiliate">Affiliate</button>
+            <button class="pill-btn" data-rev="freemium">Freemium</button>
+            <button class="pill-btn" data-rev="inapp">In-App Purchasing</button>
+          </div>
+          <div class="explorer-panel" id="revenuePanel"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="s4-kc">
+        <div class="kc">
+          <span class="kc-label">Knowledge Check 3</span>
+          <p class="q">A mobile game is free to download, and most players never pay a cent &mdash; but a small fraction buy character skins and extra lives inside the app. Which revenue model is this?</p>
+          <div class="kc-options" data-correct="1">
+            <button class="kc-opt">A. Subscription</button>
+            <button class="kc-opt">B. In-App Purchasing &mdash; the app itself is free, and revenue comes from purchases made inside it</button>
+            <button class="kc-opt">C. Pay for Service</button>
+            <button class="kc-opt">D. Affiliate</button>
+          </div>
+          <div class="kc-feedback"></div>
+          <button class="kc-retry">Try again</button>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn ghost" data-target="s2" type="button">&larr; Previous</button>
+        <button class="btn" data-target="s5" type="button">Next: Venture Structures &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 5 ===================== -->
+    <section class="section" id="s5" data-page="s5">
+      <div class="section-kicker">Section 4 of 6</div>
+      <h2>Ventures by Company Structure &mdash; Three Archetypes</h2>
+      <p class="dek">How much of the value proposition should actually move online?</p>
+
+      <div class="tabs" data-group="s5tabs">
+        <button class="tab-btn active" data-tab="s5-compare">Three Archetypes</button>
+        <button class="tab-btn" data-tab="s5-clicks">Bricks &amp; Clicks, Two Flavors</button>
+        <button class="tab-btn" data-tab="s5-kc">Knowledge Check</button>
+      </div>
+
+      <div class="tab-panel active" data-panel="s5-compare">
+        <table class="data">
+          <tr><th></th><th>Brick &amp; Mortar</th><th>Bricks &amp; Clicks</th><th>Pure Play</th></tr>
+          <tr><td><strong>Definition</strong></td><td>Physical stores &amp; operations; services not provided exclusively through the internet</td><td>Hybrid operations, run online and physically</td><td>No stores &mdash; services provided entirely through the internet</td></tr>
+          <tr><td><strong>Classic example</strong></td><td>General Electric &mdash; industrial products &amp; physical service operations</td><td>Barnes &amp; Noble (independent) or Alibaba (integrated)</td><td>Amazon.com &mdash; the textbook pure play, though watch it evolve</td></tr>
+          <tr><td><strong>Digital question</strong></td><td>How much of the value proposition should move online?</td><td>Which hybrid &mdash; independent or integrated &mdash; fits the firm?</td><td>Can the model scale without physical assets &mdash; and should it stay that way?</td></tr>
+          <tr><td><strong>Advantage</strong></td><td>Physical presence builds trust</td><td>Channel flexibility &amp; reach</td><td>Low overhead &amp; global reach</td></tr>
+          <tr><td><strong>Disadvantage</strong></td><td>Cost structure &amp; limited reach</td><td>Channel conflict &amp; complexity</td><td>No physical touchpoint with customers</td></tr>
+        </table>
+      </div>
+
+      <div class="tab-panel" data-panel="s5-clicks">
+        <p>&ldquo;Bricks &amp; clicks&rdquo; is not one model &mdash; it splits into two distinct operating choices, and the choice has real organizational consequences.</p>
+        <div class="grid cols-2">
+          <div class="icon-card">
+            <div class="ic">&#9878;</div>
+            <h4>Independent Model</h4>
+            <p>Online and physical operations run separately, often with separate leadership, inventory, and even pricing &mdash; e.g., Barnes &amp; Noble.</p>
+          </div>
+          <div class="icon-card">
+            <div class="ic">&#128279;</div>
+            <h4>Integrated Model</h4>
+            <p>Online and physical operations are unified into one system and one customer experience &mdash; e.g., Alibaba.</p>
+          </div>
+        </div>
+        <div class="callout warn">
+          <b class="tag">&#9888; The channel-conflict risk</b>
+          Running both channels well is genuinely harder than running one. An independent model risks the two sides competing with each other; an integrated model risks neither channel being optimized for its own strengths.
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="s5-kc">
+        <div class="kc">
+          <span class="kc-label">Knowledge Check 4</span>
+          <p class="q">A regional bookstore chain launches a website that runs on its own separate inventory and staff, with prices and promotions that sometimes differ from the physical stores. Which archetype and flavor does this describe?</p>
+          <div class="kc-options" data-correct="1">
+            <button class="kc-opt">A. Pure play</button>
+            <button class="kc-opt">B. Bricks &amp; clicks, independent model &mdash; online and physical operations are run separately</button>
+            <button class="kc-opt">C. Bricks &amp; clicks, integrated model</button>
+            <button class="kc-opt">D. Brick &amp; mortar</button>
+          </div>
+          <div class="kc-feedback"></div>
+          <button class="kc-retry">Try again</button>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn ghost" data-target="s4" type="button">&larr; Previous</button>
+        <button class="btn" data-target="s6" type="button">Next: Strategic IS Planning &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 6 ===================== -->
+    <section class="section" id="s6" data-page="s6">
+      <div class="section-kicker">Section 5 of 6</div>
+      <h2>Strategic IS Planning</h2>
+      <p class="dek">From long-range strategy to a concrete, fundable information systems plan</p>
+
+      <div class="tabs" data-group="s6tabs">
+        <button class="tab-btn active" data-tab="s6-horizons">Strategic vs. Operational</button>
+        <button class="tab-btn" data-tab="s6-process">The Five Components</button>
+        <button class="tab-btn" data-tab="s6-tool">Planning Process Stepper</button>
+        <button class="tab-btn" data-tab="s6-kc">Knowledge Check</button>
+      </div>
+
+      <div class="tab-panel active" data-panel="s6-horizons">
+        <p>Two time horizons live inside the same firm, and confusing them is exactly what happens when IS decisions get made purely project-by-project.</p>
+        <table class="data">
+          <tr><th></th><th>Strategic</th><th>Operational</th></tr>
+          <tr><td><strong>Time horizon</strong></td><td>Long-range resource decisions</td><td>Local decisions in the present</td></tr>
+          <tr><td><strong>IS focus</strong></td><td>Deploying IS strategically toward long-range objectives</td><td>Keeping today's systems running and requests fulfilled</td></tr>
+          <tr><td><strong>Definition</strong></td><td>Strategy is the set of decisions about how resources are developed and deployed over time toward long-range objectives</td><td>Day-to-day resource allocation and problem-solving</td></tr>
+        </table>
+        <h3 class="sub">Why Planning Discipline Matters &mdash; Manager Takeaways</h3>
+        <div class="principle">
+          <div class="pnum">01</div>
+          <div><h4>Strategy = Deployment</h4><p>Strategy is the set of decisions about how resources are developed and deployed over time toward long-range objectives &mdash; not a slogan.</p></div>
+        </div>
+        <div class="principle">
+          <div class="pnum">02</div>
+          <div><h4>Don't Confuse Horizons</h4><p>Operational wins don't add up to a strategy. Fixing this week's ticket queue is not the same accomplishment as building a five-year IS roadmap.</p></div>
+        </div>
+        <div class="principle">
+          <div class="pnum">03</div>
+          <div><h4>IS Belongs in the Plan</h4><p>If IS matters to the business, it appears in the strategic business plan itself &mdash; not in a separate IT-only document nobody else reads.</p></div>
+        </div>
+        <div class="principle">
+          <div class="pnum">04</div>
+          <div><h4>Planning Is a Process</h4><p>The strategic IS plan is the output of a repeatable process, not a one-time document produced under deadline pressure.</p></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="s6-process">
+        <p>Five components, each feeding the next &mdash; from the organization's mission all the way down to funded initiatives.</p>
+        <div class="grid cols-2">
+          <div class="icon-card"><div class="ic">&#127919;</div><h4>1. Strategic Business Planning</h4><p>The organization's mission and future direction, performance targets, and strategy. If IS is important to the business, it appears in the business plan itself.</p></div>
+          <div class="icon-card"><div class="ic">&#128203;</div><h4>2. IS Assessment</h4><p>Taking stock of the firm's current IS resources and evaluating how well they are fulfilling the needs of the organization.</p></div>
+          <div class="icon-card"><div class="ic">&#128161;</div><h4>3. IS Vision</h4><p>A concise statement capturing what the planning team believes should be the ideal role of IS resources in the firm.</p></div>
+          <div class="icon-card"><div class="ic">&#128220;</div><h4>4. IS Guidelines</h4><p>A set of practical statements, or maxims, specifying how the firm should use its technical and organizational IS resources.</p></div>
+        </div>
+        <div class="icon-card" style="margin-top:14px;"><div class="ic">&#128640;</div><h4>5. Strategic Initiatives</h4><p>Long-term (three-to-five-year) proposals identifying new systems, new projects, or new directions for the IS organization.</p></div>
+        <div class="callout key">
+          <b class="tag">&#128273; Why a process?</b>
+          Planning turns IS from reactive budgeting into a deliberate instrument of strategy &mdash; the exact discipline missing in the CFCU case.
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="s6-tool">
+        <div class="tool">
+          <h4>&#128736; Planning Process Stepper</h4>
+          <div class="tool-sub">Select a component to see what it produces and what breaks down when it's skipped.</div>
+          <div class="pill-group" id="planningPills">
+            <button class="pill-btn active" data-plan="bizplanning">1. Business Planning</button>
+            <button class="pill-btn" data-plan="assessment">2. IS Assessment</button>
+            <button class="pill-btn" data-plan="vision">3. IS Vision</button>
+            <button class="pill-btn" data-plan="guidelines">4. IS Guidelines</button>
+            <button class="pill-btn" data-plan="initiatives">5. Strategic Initiatives</button>
+          </div>
+          <div class="explorer-panel" id="planningPanel"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="s6-kc">
+        <div class="kc">
+          <span class="kc-label">Knowledge Check 5</span>
+          <p class="q">A firm has a five-year strategic initiatives list, but no one has ever assessed what IS resources the firm currently has or how well they're performing. What's the most likely consequence?</p>
+          <div class="kc-options" data-correct="2">
+            <button class="kc-opt">A. None &mdash; the initiatives list is the only component that actually matters</button>
+            <button class="kc-opt">B. The firm will save money by skipping the assessment step</button>
+            <button class="kc-opt">C. The initiatives are likely to be disconnected from what the firm actually needs or already has, since the assessment step is what grounds the plan in reality</button>
+            <button class="kc-opt">D. The IS vision statement becomes unnecessary</button>
+          </div>
+          <div class="kc-feedback"></div>
+          <button class="kc-retry">Try again</button>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn ghost" data-target="s5" type="button">&larr; Previous</button>
+        <button class="btn" data-target="s7" type="button">Next: Synthesis &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 7 / SYNTHESIS ===================== -->
+    <section class="section" id="s7" data-page="s7">
+      <div class="section-kicker">Section 6 of 6 &middot; Synthesis</div>
+      <h2>Key Takeaways &amp; Self-Assessment</h2>
+      <p class="dek">Five principles for digitally fluent managers</p>
+
+      <div class="tabs" data-group="s7tabs">
+        <button class="tab-btn active" data-tab="s7-principles">Five Principles</button>
+        <button class="tab-btn" data-tab="s7-assess">Self-Assessment</button>
+        <button class="tab-btn" data-tab="s7-assign">Week 3 Assignments</button>
+      </div>
+
+      <div class="tab-panel active" data-panel="s7-principles">
+        <div class="callout key">
+          <b class="tag">&#128273; Your diagnostic toolkit</b>
+          Any digital strategy question you face in your career can be analyzed through one or more of these five lenses &mdash; including the CFCU case your group works through in Group Activity 2.
+        </div>
+
+        <div class="principle">
+          <div class="pnum">01</div>
+          <div><h4>Transformation &ne; Digitization</h4>
+          <p>Digital transformation rethinks the value proposition itself, not just operations. Moving a paper form online is digitization; rethinking why the form exists is transformation.</p></div>
+        </div>
+        <div class="principle">
+          <div class="pnum">02</div>
+          <div><h4>Innovation Is Recurrent</h4>
+          <p>Digital innovations are not one-time investments &mdash; they are recurrent changes that let the organization participate in and react to market dynamics.</p></div>
+        </div>
+        <div class="principle">
+          <div class="pnum">03</div>
+          <div><h4>The Canvas Disciplines the Idea</h4>
+          <p>Nine building blocks force clarity: who the customer is, what the value proposition is, how it is delivered, and how it is monetized.</p></div>
+        </div>
+        <div class="principle">
+          <div class="pnum">04</div>
+          <div><h4>Revenue Model Is a Choice</h4>
+          <p>Pay-for-service, subscription, advertising, affiliate, freemium, in-app &mdash; the model is a strategic decision, and most digital firms blend several.</p></div>
+        </div>
+        <div class="principle">
+          <div class="pnum">05</div>
+          <div><h4>Planning Precedes Spending</h4>
+          <p>The strategic IS planning process &mdash; assessment, vision, guidelines, initiatives &mdash; turns IS budgeting from politics into strategy.</p></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="s7-assess">
+        <p>Rate your confidence in each area covered this week. This is for your own reflection &mdash; it will not be submitted.</p>
+        <div id="assessRows">
+          <div class="assess-row"><span class="a-label">Digital Transformation &amp; Innovation</span><input type="range" min="1" max="10" value="5" data-assess><span class="a-val">5</span></div>
+          <div class="assess-row"><span class="a-label">Business Model Canvas</span><input type="range" min="1" max="10" value="5" data-assess><span class="a-val">5</span></div>
+          <div class="assess-row"><span class="a-label">Revenue Models</span><input type="range" min="1" max="10" value="5" data-assess><span class="a-val">5</span></div>
+          <div class="assess-row"><span class="a-label">Venture Structures</span><input type="range" min="1" max="10" value="5" data-assess><span class="a-val">5</span></div>
+          <div class="assess-row"><span class="a-label">Strategic IS Planning Process</span><input type="range" min="1" max="10" value="5" data-assess><span class="a-val">5</span></div>
+        </div>
+        <div class="assess-result" id="assessResult">Rate all six areas to see your digital-strategy fluency profile.</div>
+      </div>
+
+      <div class="tab-panel" data-panel="s7-assign">
+        <div class="assignment-box">
+          <h4>Group Activity 2 &mdash; CFCU Minicase Submission</h4>
+          <div class="prompt">As the IT consultant: What are the pitfalls of CFCU's IS budgeting process? What challenges will you face? What is the CEO's attitude toward strategic IS planning? What's your next step tomorrow morning?</div>
+          <h4 style="margin-top:0;">Grading Criteria</h4>
+          <ul>
+            <li><strong>All four questions answered directly</strong> &mdash; pitfalls, challenges, CEO attitude, and next step</li>
+            <li><strong>Strategic vs. tactical IS distinction applied correctly</strong> &mdash; using this module's definitions, not informal usage</li>
+            <li><strong>Five-component planning process used as evidence</strong> &mdash; name which components CFCU is missing, don't just assert a problem exists</li>
+            <li><strong>One submission per group</strong> &mdash; only the designated member submits on Canvas</li>
+          </ul>
+        </div>
+        <div class="callout key">
+          <b class="tag">&#128273; Reminder &mdash; Week 3 deliverables</b>
+          1. Group Activity 2 &mdash; only one member submits on behalf of the group &middot;
+          2. Midterm Exam &mdash; week of July 21st, no live session that week &middot;
+          3. Review the Business Model Canvas before the midterm &mdash; it is a recurring framework for the rest of the course
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <button class="btn ghost" data-target="s6" type="button">&larr; Previous</button>
+        <span></span>
+      </div>
+    </section>
+
+    <div class="module-end" data-page="s7">
+      <h2>You've completed Week 3</h2>
+      <p style="color:var(--slate); max-width:60ch; margin:10px auto 26px;">Nice work. You now carry forward a growing diagnostic toolkit for value creation, business model design, and strategic IS planning &mdash; heading into the midterm.</p>
+      <button class="btn" id="completeBtn">Complete Module &#10003;</button>
+    </div>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  /* ---------------- Tabs ---------------- */
+  document.querySelectorAll('.tabs').forEach(function(tabGroup){
+    var buttons = tabGroup.querySelectorAll('.tab-btn');
+    var section = tabGroup.closest('.section');
+    buttons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        buttons.forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        var target = btn.getAttribute('data-tab');
+        section.querySelectorAll('.tab-panel').forEach(function(p){
+          p.classList.toggle('active', p.getAttribute('data-panel') === target);
+        });
+      });
+    });
+  });
+
+  /* ---------------- Knowledge checks ---------------- */
+  document.querySelectorAll('.kc').forEach(function(kc){
+    var optsWrap = kc.querySelector('.kc-options');
+    var correctIdx = parseInt(optsWrap.getAttribute('data-correct'), 10);
+    var opts = optsWrap.querySelectorAll('.kc-opt');
+    var feedback = kc.querySelector('.kc-feedback');
+    var retry = kc.querySelector('.kc-retry');
+
+    opts.forEach(function(opt, idx){
+      opt.addEventListener('click', function(){
+        opts.forEach(function(o){ o.setAttribute('disabled','disabled'); });
+        if(idx === correctIdx){
+          opt.classList.add('selected-correct');
+          feedback.className = 'kc-feedback show correct';
+          feedback.innerHTML = '&#9989; <strong>Correct.</strong> ' + (optsWrap.getAttribute('data-explain-correct') || '');
+          retry.classList.remove('show');
+        } else {
+          opt.classList.add('selected-incorrect');
+          feedback.className = 'kc-feedback show incorrect';
+          feedback.innerHTML = '&#10060; <strong>Not quite.</strong> ' + (optsWrap.getAttribute('data-explain-incorrect') || 'Review the section above, then give it another try.');
+          retry.classList.add('show');
+        }
+      });
+    });
+
+    retry.addEventListener('click', function(){
+      opts.forEach(function(o){
+        o.removeAttribute('disabled');
+        o.classList.remove('selected-correct','selected-incorrect');
+      });
+      feedback.classList.remove('show');
+      retry.classList.remove('show');
+    });
+  });
+
+  /* explanations per knowledge check, keyed by order on page (s1..s6) */
+  var explanations = [
+    {correct:"Digitization moves an existing process onto a screen without changing it. The second university rethought who approves what and why \u2014 a rethink of the underlying value proposition and process, which is what transformation actually requires.",
+     incorrect:"Ask which university changed the process itself, versus which one just changed the medium the same process runs on."},
+    {correct:"Customer Segments, Key Resources, and Key Partnerships can all be settled while monetization is still open. Revenue Streams \u2014 how the firm actually gets paid \u2014 is the block still unresolved here.",
+     incorrect:"Look for the block that specifically answers \u201chow do we monetize this,\u201d not who we serve or what we need to deliver it."},
+    {correct:"In-App Purchasing describes a free app or game that sells premium content or features from inside the app itself \u2014 exactly this scenario. Freemium is the closely related model where a separate premium *version* of the product is sold.",
+     incorrect:"Distinguish between a recurring subscription fee, a free app selling items inside itself, and a firm selling a separate product or service outright."},
+    {correct:"Running separate inventory, staff, and even pricing between the website and physical stores is the textbook description of the independent bricks-and-clicks model \u2014 as opposed to an integrated model where the two channels are unified.",
+     incorrect:"Ask whether the online and physical operations are run as one unified system, or kept deliberately separate."},
+    {correct:"The IS Assessment step is what grounds strategic initiatives in the firm's actual current resources and needs. Skipping it means the five-year initiatives list is built on assumptions rather than an honest inventory of what exists today.",
+     incorrect:"Think about what each component depends on: initiatives are supposed to follow from an honest assessment of current resources, not precede it."}
+  ];
+  document.querySelectorAll('.kc-options').forEach(function(opts, i){
+    if(explanations[i]){
+      opts.setAttribute('data-explain-correct', explanations[i].correct);
+      opts.setAttribute('data-explain-incorrect', explanations[i].incorrect);
+    }
+  });
+
+  /* ---------------- Section 1 tool: Higher-Ed Examples Explorer ---------------- */
+  var innovData = {
+    ecm: {
+      title: "ECM \u2014 Enterprise Content Management",
+      def: "Digital technology applied to how documents and forms move through an organization.",
+      example: "Softdocs Etrieve automates electronic-form workflows \u2014 routing, approvals, and records that used to travel on paper.",
+      question: "Does this keep changing how work gets routed, or was it installed once and left alone?"
+    },
+    erp: {
+      title: "ERP \u2014 Enterprise Resource Planning",
+      def: "Digital technology applied to the institution's core administrative and operational backbone.",
+      example: "Ellucian runs the institution's core operations \u2014 registration, finance, HR \u2014 as one connected system rather than separate ledgers.",
+      question: "Is the ERP treated as a living platform that evolves with the institution, or a fixed system nobody revisits?"
+    },
+    crm: {
+      title: "CRM \u2014 Customer Relationship Management",
+      def: "Digital technology applied to managing an ongoing relationship with a specific audience.",
+      example: "Slate manages the admissions relationship \u2014 tracking prospects, applicants, and communications across the entire enrollment funnel.",
+      question: "Is the relationship with prospective students actively being reshaped by what the CRM makes possible, or just recorded by it?"
+    }
+  };
+  var innovPills = document.getElementById('innovPills');
+  function renderInnov(key){
+    var d = innovData[key];
+    document.getElementById('innovPanel').innerHTML =
+      '<div class="ep-row"><b>' + d.title + '</b></div>' +
+      '<div class="ep-row"><b>What it is:</b> ' + d.def + '</div>' +
+      '<div class="ep-row"><b>Campus example:</b> ' + d.example + '</div>' +
+      '<div class="ep-row"><b>Manager question:</b> ' + d.question + '</div>';
+  }
+  if(innovPills){
+    innovPills.querySelectorAll('.pill-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        innovPills.querySelectorAll('.pill-btn').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        renderInnov(btn.getAttribute('data-innov'));
+      });
+    });
+    renderInnov('ecm');
+  }
+
+  /* ---------------- Section 2 tool: Canvas Builder ---------------- */
+  var canvasData = {
+    partnerships: { title:"Key Partnerships", zone:"Supply Side", def:"Upstream relationships the firm must be able to leverage.", question:"Which outside relationships does this business model depend on, and how easily could they be replaced?" },
+    activities: { title:"Key Activities", zone:"Supply Side", def:"The actions that characterize the business model.", question:"What do we actually have to do, day to day, to make this value proposition real?" },
+    resources: { title:"Key Resources", zone:"Supply Side", def:"The assets at the epicenter of the business model.", question:"Which asset, if we lost it tomorrow, would break the whole model?" },
+    bundle: { title:"Value Proposition (The Bundle)", zone:"Center", def:"The specific set of products and services that create value for customers.", question:"What exactly are we bundling together, and why is that combination worth more than its parts?" },
+    segments: { title:"Customer Segments", zone:"Customer Side", def:"For whom is your firm creating value?", question:"Are we serving one segment well, or several segments poorly?" },
+    channels: { title:"Channels", zone:"Customer Side", def:"Physical or digital touchpoints that deliver value to customers.", question:"How does the customer actually discover, buy, and receive this \u2014 and does that path match how they want to shop?" },
+    relationships: { title:"Customer Relationships", zone:"Customer Side", def:"Tangible and emotional connections the firm establishes.", question:"Is this a one-time transaction relationship, or an ongoing one we're actively investing in?" },
+    cost: { title:"Cost Structure", zone:"Financial Viability", def:"The outflows of cash to upstream partners and providers of resources.", question:"Which costs are fixed regardless of volume, and which scale with every new customer?" },
+    revenue: { title:"Revenue Streams", zone:"Financial Viability", def:"How the firm monetizes its value proposition.", question:"Are we charging the customer who gets the value, or a third party instead \u2014 and does everyone agree on which?" }
+  };
+  var canvasPills = document.getElementById('canvasPills');
+  function renderCanvas(key){
+    var d = canvasData[key];
+    document.getElementById('canvasPanel').innerHTML =
+      '<div class="ep-row"><b>' + d.title + '</b> &middot; ' + d.zone + '</div>' +
+      '<div class="ep-row"><b>Definition:</b> ' + d.def + '</div>' +
+      '<div class="ep-row"><b>Question it forces:</b> ' + d.question + '</div>';
+  }
+  if(canvasPills){
+    canvasPills.querySelectorAll('.pill-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        canvasPills.querySelectorAll('.pill-btn').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        renderCanvas(btn.getAttribute('data-block'));
+      });
+    });
+    renderCanvas('partnerships');
+  }
+
+  /* ---------------- Section 4 tool: Revenue Model Matcher ---------------- */
+  var revenueData = {
+    payservice: { title:"Pay for Service", mechanism:"The firm sells a product or service outright, compensated much like a traditional store or provider.", example:"An online bookseller charging per book; an insurer charging per policy.", question:"Does the price reflect what the customer values, or just what it cost us to produce?" },
+    subscription: { title:"Subscription", mechanism:"Customers pay a time-based fee for the right to access content, not to own it.", example:"A streaming service or a research database billed monthly or annually.", question:"What happens to the customer relationship the moment they stop paying \u2014 do they lose access instantly?" },
+    advertising: { title:"Advertisement Support", mechanism:"The firm sells access to its audience to interested advertisers \u2014 the user is the product, not the buyer.", example:"A free news site or social platform monetized through ad placements.", question:"Are we optimizing for what advertisers want, or what users want \u2014 and do those two things conflict?" },
+    affiliate: { title:"Affiliate", mechanism:"The firm earns commissions by referring customer traffic to a third party, on conversions it did not itself fulfill.", example:"A comparison site earning a commission when a reader clicks through and buys elsewhere.", question:"How much do we actually control the customer's experience if the transaction happens on someone else's platform?" },
+    freemium: { title:"Freemium", mechanism:"The base product is free; a small share of users pay for a premium version.", example:"A note-taking app that's free for basic use, with a paid tier for advanced features.", question:"Is our free tier good enough to attract users, but limited enough to make the premium tier worth paying for?" },
+    inapp: { title:"In-App Purchasing", mechanism:"A free app or game sells premium content or features from inside itself.", example:"A free mobile game selling cosmetic items or extra lives.", question:"Are purchases driven by genuine value, or by friction designed to frustrate free users into paying?" }
+  };
+  var revenuePills = document.getElementById('revenuePills');
+  function renderRevenue(key){
+    var d = revenueData[key];
+    document.getElementById('revenuePanel').innerHTML =
+      '<div class="ep-row"><b>' + d.title + '</b></div>' +
+      '<div class="ep-row"><b>How it works:</b> ' + d.mechanism + '</div>' +
+      '<div class="ep-row"><b>Example:</b> ' + d.example + '</div>' +
+      '<div class="ep-row"><b>Manager question:</b> ' + d.question + '</div>';
+  }
+  if(revenuePills){
+    revenuePills.querySelectorAll('.pill-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        revenuePills.querySelectorAll('.pill-btn').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        renderRevenue(btn.getAttribute('data-rev'));
+      });
+    });
+    renderRevenue('payservice');
+  }
+
+  /* ---------------- Section 6 tool: Planning Process Stepper ---------------- */
+  var planningData = {
+    bizplanning: { title:"1. Strategic Business Planning", produces:"The organization's mission, future direction, performance targets, and strategy.", riskIfSkipped:"IS has no business direction to align to \u2014 every subsequent step is guessing at what the firm actually wants." },
+    assessment: { title:"2. IS Assessment", produces:"An honest inventory of the firm's current IS resources and how well they meet the organization's needs.", riskIfSkipped:"New initiatives get proposed without knowing what already exists \u2014 duplicated systems and blind spots follow." },
+    vision: { title:"3. IS Vision", produces:"A concise statement of what the planning team believes should be the ideal role of IS resources in the firm.", riskIfSkipped:"Individual projects may each make sense alone but pull the organization in different directions." },
+    guidelines: { title:"4. IS Guidelines", produces:"Practical maxims specifying how the firm should use its technical and organizational IS resources.", riskIfSkipped:"Every technical decision gets relitigated case by case, since there's no standing guidance to appeal to." },
+    initiatives: { title:"5. Strategic Initiatives", produces:"Three-to-five-year proposals identifying new systems, projects, or directions for the IS organization.", riskIfSkipped:"Spending stays reactive \u2014 responding to whichever request is loudest this quarter, exactly like CFCU." }
+  };
+  var planningPills = document.getElementById('planningPills');
+  function renderPlanning(key){
+    var d = planningData[key];
+    document.getElementById('planningPanel').innerHTML =
+      '<div class="ep-row"><b>' + d.title + '</b></div>' +
+      '<div class="ep-row"><b>What it produces:</b> ' + d.produces + '</div>' +
+      '<div class="ep-row"><b>Risk if skipped:</b> ' + d.riskIfSkipped + '</div>';
+  }
+  if(planningPills){
+    planningPills.querySelectorAll('.pill-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        planningPills.querySelectorAll('.pill-btn').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        renderPlanning(btn.getAttribute('data-plan'));
+      });
+    });
+    renderPlanning('bizplanning');
+  }
+
+  /* ---------------- Self-assessment ---------------- */
+  var assessInputs = document.querySelectorAll('[data-assess]');
+  function updateAssessment(){
+    var total = 0;
+    assessInputs.forEach(function(inp){
+      inp.parentElement.querySelector('.a-val').textContent = inp.value;
+      total += parseInt(inp.value,10);
+    });
+    var avg = total / assessInputs.length;
+    var label;
+    if(avg < 4) label = "Building Foundations \u2014 revisit the tabs above before the midterm.";
+    else if(avg < 7) label = "Solid Foundation \u2014 you can apply most frameworks with a quick refresher.";
+    else label = "Highly Fluent \u2014 you're ready to apply these frameworks to a real initiative.";
+    document.getElementById('assessResult').textContent =
+      "Average confidence: " + avg.toFixed(1) + "/10 \u2014 " + label;
+  }
+  assessInputs.forEach(function(inp){ inp.addEventListener('input', updateAssessment); });
+
+  /* ---------------- Complete button ---------------- */
+  var completeBtn = document.getElementById('completeBtn');
+  if(completeBtn){
+    completeBtn.addEventListener('click', function(){
+      completeBtn.textContent = 'Module Complete \u2713';
+      completeBtn.disabled = true;
+    });
+  }
+
+  /* ---------------- Paged navigation ---------------- */
+  var navLinks = document.querySelectorAll('.nav-link');
+  var pageIds = ['welcome','s1','s2','s4','s5','s6','s7'];
+  var pageEls = document.querySelectorAll('[data-page]');
+
+  function showPage(id){
+    if(pageIds.indexOf(id) === -1){ return; }
+
+    pageEls.forEach(function(el){
+      el.classList.toggle('page-visible', el.getAttribute('data-page') === id);
+    });
+
+    navLinks.forEach(function(l){
+      l.classList.toggle('active', l.getAttribute('data-target') === id);
+    });
+
+    var idx = pageIds.indexOf(id);
+    var pct = Math.round((idx / (pageIds.length - 1)) * 100);
+    document.getElementById('topProgress').style.width = pct + '%';
+    document.getElementById('sideProgressFill').style.width = pct + '%';
+    document.getElementById('sideProgressPct').textContent = pct + '%';
+
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  }
+
+  /* Any in-page control (nav sidebar, footer Previous/Next, Start Module, etc.)
+     switches pages. These are real <button> elements with no href, so there's
+     nothing for the browser (or the preview sandbox) to treat as a link. */
+  document.querySelectorAll('[data-target]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      showPage(el.getAttribute('data-target'));
+    });
+  });
+
+  showPage('welcome');
+})();
+</script>
+
+</body>
+</html>
